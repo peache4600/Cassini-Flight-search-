@@ -1,107 +1,890 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cassini is a travel booking platform in development for flights and hotel stays.">
-  <meta name="theme-color" content="#101b29">
-  <title>Cassini</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      font-family: system-ui, sans-serif;
-      background: #101b29;
-      color: #f6f4eb;
-      --muted: #b9c6d4;
-      --accent: #a8e4c6;
-      --border: #415264;
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Cassini — Flights &amp; Hotels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#eef2f1;
+    --surface:#ffffff;
+    --surface-2:#f7f9f8;
+    --ink:#16211f;
+    --ink-soft:#43534f;
+    --ink-faint:#6b7a76;
+    --line:#d9e2df;
+    --accent:#0c5b4f;
+    --accent-strong:#08453c;
+    --accent-soft:#e0efec;
+    --amber:#9a6a12;
+    --amber-bg:#fdf3d7;
+    --green:#14713c;
+    --green-bg:#e2f3e7;
+    --red:#b3372f;
+    --stamp:#14713c;
+    --shadow:0 10px 30px rgba(18,38,34,.10);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d1514;
+      --surface:#16201e;
+      --surface-2:#1b2725;
+      --ink:#eef4f2;
+      --ink-soft:#b9c8c4;
+      --ink-faint:#8fa19c;
+      --line:#2b3a37;
+      --accent:#3ec6ae;
+      --accent-strong:#7fe0cd;
+      --accent-soft:#17332e;
+      --amber:#eec26a;
+      --amber-bg:#3a2f14;
+      --green:#6fd598;
+      --green-bg:#173527;
+      --red:#ff9a92;
+      --stamp:#6fd598;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    .shell { width: min(100% - 3rem, 70rem); margin-inline: auto; }
-    header { padding-block: 1.75rem; border-bottom: 1px solid var(--border); }
-    .brand { font-weight: 750; font-size: 1.35rem; letter-spacing: .04em; }
-    .hero {
-      display: grid;
-      grid-template-columns: 1fr minmax(0, .8fr);
-      align-items: center;
-      gap: 2.5rem;
-      padding-block: clamp(3rem, 9vw, 7rem);
-    }
-    h1, h2, p { margin: 0; }
-    h1 {
-      font-family: Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(3.5rem, 8vw, 7.5rem);
-      letter-spacing: -.065em;
-      line-height: .94;
-    }
-    .intro { max-width: 30rem; margin-top: 1.5rem; color: var(--muted); font-size: 1.125rem; line-height: 1.6; }
-    .orbit {
-      min-height: 18rem;
-      height: 100%;
-      border-radius: 1rem;
-      border: 1px solid var(--border);
-      background:
-        radial-gradient(ellipse at 64% 66%, #32806f 0%, transparent 60%),
-        linear-gradient(145deg, #1b304d, #152737 65%);
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      isolation: isolate;
-    }
-    .planet {
-      display: block;
-      width: 47%;
-      max-width: 13rem;
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 25%, #d4f1d6, #76bfa8 22%, #226156 55%, #091b29 84%);
-      box-shadow: 0 0 3rem #a8e4c645;
-    }
-    .orbit::before, .orbit::after {
-      content: "";
-      position: absolute;
-      width: 81%;
-      height: 29%;
-      border: 1px solid #a8e4c6a6;
-      border-radius: 50%;
-      transform: rotate(-27deg);
-    }
-    .orbit::before { z-index: -1; }
-    .orbit::after { border-color: transparent transparent #a8e4c6e6 #a8e4c6e6; }
-    .services { border-top: 1px solid var(--border); padding-block: 1.75rem 3rem; }
-    .services h2 { font-size: 1.1rem; margin-bottom: 1rem; }
-    .services ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .services li { border: 1px solid var(--border); border-radius: .75rem; padding: 1rem; }
-    .services span { color: var(--accent); display: block; margin-top: .35rem; }
-    @media (max-width: 44rem) {
-      .hero { grid-template-columns: 1fr; }
-      .orbit { min-height: 13rem; }
-    }
-    @media (max-width: 26rem) {
-      .services ul { grid-template-columns: 1fr; }
-    }
-  </style>
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.5;
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:44px}
+  a{color:var(--accent)}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 16px 56px}
+
+  /* ---------- Header ---------- */
+  header.top{padding:14px 0 6px}
+  .brand-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  h1.brand{
+    font-family:"DM Serif Display",Georgia,serif;font-weight:400;
+    font-size:clamp(2.4rem,6vw,3.6rem);line-height:1;margin:0;letter-spacing:.2px;
+  }
+  .brand-sub{color:var(--ink-soft);font-size:1.02rem;margin:8px 0 0;max-width:56ch}
+  .route-line{
+    display:flex;align-items:center;gap:10px;margin-top:18px;color:var(--ink-faint);
+    font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .route-line .rule{flex:1;height:1px;background:var(--line)}
+  .route-line svg{flex:none}
+
+  /* ---------- Stats ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 22px;
+  }
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .stat .num{font-size:1.55rem;font-weight:800;line-height:1.1}
+  .stat .lab{color:var(--ink-faint);font-size:.82rem;font-weight:600;margin-top:2px}
+  @media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .panel-head{padding:18px 20px 0}
+  .panel-head h2{font-size:1.2rem;margin:0;font-weight:800}
+  .panel-head p{margin:4px 0 0;color:var(--ink-soft);font-size:.92rem}
+  form{padding:16px 20px 20px;display:flex;flex-direction:column;gap:14px}
+
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
+  .seg button{
+    border:0;background:transparent;color:var(--ink-soft);font:inherit;font-weight:700;
+    border-radius:7px;cursor:pointer;padding:8px 6px;display:flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  @media (prefers-color-scheme: dark){.seg button[aria-pressed="true"]{color:#06231e}}
+
+  label.field{display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:700}
+  label.field span.hint{font-weight:500;color:var(--ink-faint);font-size:.8rem}
+  input[type="text"],input[type="date"],input[type="number"],select,textarea{
+    font:inherit;font-weight:500;color:var(--ink);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:9px;
+    padding:10px 12px;width:100%;
+  }
+  textarea{min-height:64px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:420px){.row2{grid-template-columns:1fr}}
+
+  fieldset{border:1px solid var(--line);border-radius:10px;padding:14px;margin:0;background:var(--surface-2)}
+  fieldset legend{font-size:.88rem;font-weight:800;padding:0 6px}
+  .pet-fields{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+  .pet-fields[hidden]{display:none}
+
+  .checkline{
+    display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;
+    font-weight:700;font-size:.95rem;padding:4px 2px;
+  }
+  .checkline input[type="checkbox"]{width:22px;height:22px;accent-color:var(--accent);flex:none;margin:0}
+
+  .btn{
+    font:inherit;font-weight:800;border-radius:10px;cursor:pointer;border:1px solid transparent;
+    padding:10px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  }
+  .btn-primary{background:var(--accent);color:#fff;width:100%}
+  @media (prefers-color-scheme: dark){.btn-primary{color:#06231e}}
+  .btn-primary:hover{background:var(--accent-strong)}
+  .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn-paid{background:var(--green);color:#fff}
+  .btn-small{padding:8px 14px;font-size:.9rem;min-height:40px}
+  .form-error{color:var(--red);font-size:.9rem;font-weight:600;margin:0}
+  .form-error[hidden]{display:none}
+
+  /* ---------- List controls ---------- */
+  .list-bar{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px;
+  }
+  .tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .tabs button{
+    font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;
+    background:var(--surface);border:1px solid var(--line);color:var(--ink-soft);
+    border-radius:999px;padding:8px 16px;
+  }
+  .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .switch-line{
+    display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;
+    font-weight:700;font-size:.92rem;
+  }
+  .switch-line input[type="checkbox"]{
+    -webkit-appearance:none;appearance:none;width:46px;height:26px;min-height:26px;
+    border-radius:999px;background:var(--line);position:relative;flex:none;cursor:pointer;
+    margin:0;transition:background .15s;border:0;padding:0;
+  }
+  .switch-line input[type="checkbox"]::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
+  .switch-line input[type="checkbox"]:checked{background:var(--green)}
+  .switch-line input[type="checkbox"]:checked::after{left:23px}
+  .switch-line input[type="checkbox"]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .list-heading{font-size:1.2rem;font-weight:800;margin:2px 0 12px}
+
+  /* ---------- Booking cards ---------- */
+  .cards{display:flex;flex-direction:column;gap:14px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .card-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+  .card-title{display:flex;gap:12px;align-items:flex-start;min-width:0}
+  .type-ic{
+    width:44px;height:44px;flex:none;border-radius:10px;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .card h3{margin:0;font-size:1.08rem;line-height:1.3}
+  .card .sub{color:var(--ink-soft);font-size:.9rem;margin-top:2px}
+  .badge{
+    flex:none;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    border-radius:999px;padding:6px 12px;
+  }
+  .badge-unpaid{background:var(--amber-bg);color:var(--amber)}
+  .badge-paid{background:var(--green-bg);color:var(--green)}
+  .meta-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 18px;
+    margin:14px 0 0;padding-top:14px;border-top:1px dashed var(--line);font-size:.92rem;
+  }
+  .meta-grid dt{color:var(--ink-faint);font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+  .meta-grid dd{margin:2px 0 0;font-weight:600}
+  .animal-box{
+    margin-top:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+    display:flex;gap:12px;align-items:flex-start;font-size:.92rem;
+  }
+  .animal-box .paw{color:var(--accent);flex:none;margin-top:2px}
+  .animal-box strong{font-weight:800}
+  .animal-box .det{color:var(--ink-soft)}
+  .money{margin-top:14px;font-size:.95rem}
+  .money .line{display:flex;justify-content:space-between;padding:3px 0;color:var(--ink-soft)}
+  .money .total{display:flex;justify-content:space-between;padding-top:8px;margin-top:6px;border-top:1px solid var(--line);font-weight:800;color:var(--ink);font-size:1.05rem}
+  .paid-info{
+    margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;
+    background:var(--green-bg);border-radius:10px;padding:10px 14px;font-size:.92rem;
+  }
+  .paid-info .code{font-weight:800;letter-spacing:.04em}
+  .stamp{
+    display:inline-block;border:2px solid var(--stamp);color:var(--stamp);
+    font-weight:800;letter-spacing:.22em;padding:3px 10px 3px 12px;border-radius:6px;
+    transform:rotate(-4deg);font-size:.85rem;
+  }
+  .card-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .empty{
+    background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);
+    padding:36px 24px;text-align:center;color:var(--ink-soft);
+  }
+  .empty strong{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:4px}
+  .empty[hidden]{display:none}
+
+  footer.note{margin-top:28px;color:var(--ink-faint);font-size:.85rem;text-align:center}
+
+  /* ---------- Receipt dialog ---------- */
+  dialog{
+    border:0;padding:0;border-radius:16px;max-width:520px;width:calc(100% - 32px);
+    background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35);
+  }
+  dialog::backdrop{background:rgba(8,18,16,.55)}
+  .receipt{padding:26px 26px 22px;position:relative}
+  .receipt h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:1.7rem;margin:0}
+  .receipt .r-sub{color:var(--ink-soft);font-size:.9rem;margin-top:2px}
+  .receipt .stamp{position:absolute;top:24px;right:22px;font-size:1rem;padding:5px 14px 5px 16px}
+  .receipt dl{margin:18px 0 0}
+  .receipt .r-row{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .receipt .r-row dt{color:var(--ink-faint);font-weight:600;flex:none}
+  .receipt .r-row dd{margin:0;font-weight:700;text-align:right}
+  .receipt .r-total{display:flex;justify-content:space-between;padding:14px 0 2px;font-size:1.15rem;font-weight:800}
+  .receipt-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 26px 24px}
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:var(--bg);font-weight:700;font-size:.92rem;
+    padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+    max-width:calc(100% - 32px);text-align:center;z-index:50;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media (prefers-reduced-motion: reduce){
+    .toast,.switch-line input[type="checkbox"],.switch-line input[type="checkbox"]::after{transition:none}
+  }
+</style>
 </head>
 <body>
-  <header><div class="shell brand">Cassini</div></header>
-  <main class="shell">
-    <section class="hero" aria-labelledby="hero-title">
-      <div>
-        <h1 id="hero-title">Plan your next trip</h1>
-        <p class="intro">Cassini is building one place to search for flights and find a hotel for your trip.</p>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand-row">
+      <h1 class="brand">Cassini</h1>
+    </div>
+    <p class="brand-sub">Search for flights and hotels with Duffel, or track reservations and payments you enter yourself.</p>
+    <div class="route-line" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+      <span class="rule"></span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M10 10h.01M14 10h.01M10 14h.01M14 14h.01"/></svg>
+    </div>
+  </header>
+
+  <section class="panel" aria-labelledby="checkoutHeading" style="margin-bottom:24px;padding:24px">
+    <h2 id="checkoutHeading">Search and book</h2>
+    <p>Search and check out with the travel provider. Duffel runs in test mode. A configured Cloudbeds hotel link can accept real reservations.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+      <button type="button" class="btn btn-primary btn-small" style="width:auto" data-checkout="flight">Search flights</button>
+      <button type="button" class="btn btn-ghost btn-small" data-checkout="hotel">Search hotels with Duffel</button>
+      <button type="button" class="btn btn-ghost btn-small" data-checkout="cloudbeds">Cloudbeds hotel booking</button>
+    </div>
+    <p id="checkoutStatus" role="status" style="margin-top:8px"></p>
+  </section>
+
+  <section class="stats" aria-label="Booking summary">
+    <div class="stat"><div class="num" id="statTotal">0</div><div class="lab">Bookings</div></div>
+    <div class="stat"><div class="num" id="statPaid">0</div><div class="lab">Paid</div></div>
+    <div class="stat"><div class="num" id="statAwaiting">0</div><div class="lab">Awaiting payment</div></div>
+    <div class="stat"><div class="num" id="statPaidAmt">$0</div><div class="lab">Total paid</div></div>
+  </section>
+
+  <div class="layout">
+
+    <!-- ============ New booking form ============ -->
+    <section class="panel" aria-labelledby="newBookingH">
+      <div class="panel-head">
+        <h2 id="newBookingH">Add a reservation manually</h2>
+        <p>Add a flight or a hotel stay, with an animal if one is traveling.</p>
       </div>
-      <div class="orbit" aria-hidden="true"><span class="planet"></span></div>
+      <form id="bookingForm" novalidate>
+        <div class="seg" role="group" aria-label="Booking type">
+          <button type="button" id="segFlight" aria-pressed="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            Flight
+          </button>
+          <button type="button" id="segHotel" aria-pressed="false">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>
+            Hotel
+          </button>
+        </div>
+
+        <!-- Flight fields -->
+        <div id="flightFields" style="display:flex;flex-direction:column;gap:14px">
+          <label class="field">Airline
+            <input type="text" id="fAirline" placeholder="e.g. United Airlines" autocomplete="off">
+          </label>
+          <div class="row2">
+            <label class="field">From
+              <input type="text" id="fFrom" placeholder="City or airport" autocomplete="off">
+            </label>
+            <label class="field">To
+              <input type="text" id="fTo" placeholder="City or airport" autocomplete="off">
+            </label>
+          </div>
+          <div class="row2">
+            <label class="field">Departure date
+              <input type="date" id="fDepart">
+            </label>
+            <label class="field">Return date <span class="hint">optional</span>
+              <input type="date" id="fReturn">
+            </label>
+          </div>
+          <label class="field">Passenger name
+            <input type="text" id="fPassenger" placeholder="Who is flying" autocomplete="off">
+          </label>
+          <label class="field">Seat / class <span class="hint">optional</span>
+            <input type="text" id="fSeat" placeholder="e.g. Aisle, exit row, Economy" autocomplete="off">
+          </label>
+        </div>
+
+        <!-- Hotel fields -->
+        <div id="hotelFields" style="display:none;flex-direction:column;gap:14px">
+          <label class="field">Hotel name
+            <input type="text" id="hName" placeholder="e.g. MCM Elegante Suites" autocomplete="off">
+          </label>
+          <label class="field">Address / city <span class="hint">optional</span>
+            <input type="text" id="hAddress" placeholder="Street, city" autocomplete="off">
+          </label>
+          <div class="row2">
+            <label class="field">Check-in
+              <input type="date" id="hIn">
+            </label>
+            <label class="field">Check-out
+              <input type="date" id="hOut">
+            </label>
+          </div>
+          <label class="field">Room
+            <input type="text" id="hRoom" placeholder="e.g. King Suite" autocomplete="off">
+          </label>
+          <label class="field">Guest name
+            <input type="text" id="hGuest" placeholder="Who is staying" autocomplete="off">
+          </label>
+        </div>
+
+        <label class="field">Price (USD)
+          <input type="number" id="price" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+        </label>
+
+        <!-- Animals -->
+        <fieldset>
+          <legend>Animals</legend>
+          <label class="checkline" for="hasPet">
+            <input type="checkbox" id="hasPet">
+            An animal is traveling on this booking
+          </label>
+          <div class="pet-fields" id="petFields" hidden>
+            <div class="row2">
+              <label class="field">Animal&rsquo;s name
+                <input type="text" id="petName" placeholder="e.g. Little Bit" autocomplete="off">
+              </label>
+              <label class="field">Kind
+                <select id="petKind">
+                  <option>Dog</option>
+                  <option>Cat</option>
+                  <option>Bird</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">Details <span class="hint">breed, size, carrier — anything that matters</span>
+              <textarea id="petDetails" placeholder="e.g. Black Lab/Beagle mix, about 18 in long, soft-sided carrier"></textarea>
+            </label>
+            <label class="field">Pet fee / deposit (USD)
+              <input type="number" id="petFee" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+              <span class="hint">Added into the booking total.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label class="field">Notes <span class="hint">optional</span>
+          <textarea id="notes" placeholder="Anything else about this trip"></textarea>
+        </label>
+
+        <p class="form-error" id="formError" hidden></p>
+        <button class="btn btn-primary" type="submit">Add booking</button>
+      </form>
     </section>
-    <section class="services" aria-labelledby="services-title">
-      <h2 id="services-title">Booking availability</h2>
-      <ul>
-        <li><strong>Flight search</strong><span>In development</span></li>
-        <li><strong>Hotel stays</strong><span>In development</span></li>
-      </ul>
+
+    <!-- ============ Bookings list ============ -->
+    <section aria-labelledby="listH">
+      <h2 id="listH" class="list-heading">Your bookings</h2>
+      <div class="list-bar">
+        <div class="tabs" role="group" aria-label="Filter by type">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="flight" aria-pressed="false">Flights</button>
+          <button type="button" data-filter="hotel" aria-pressed="false">Hotels</button>
+        </div>
+        <label class="switch-line" for="showPaid">
+          <input type="checkbox" id="showPaid">
+          Show paid
+        </label>
+      </div>
+
+      <div class="empty" id="emptyState">
+        <strong>No bookings yet</strong>
+        Add your first flight or hotel stay with the form, and it will show up here.
+      </div>
+      <div class="empty" id="emptyFilter" hidden>
+        <strong>Nothing matches</strong>
+        No bookings fit the filters you have on right now.
+      </div>
+      <div class="cards" id="cards"></div>
     </section>
-  </main>
+  </div>
+
+  <footer class="note">Entries and receipts in this tracker are based on what you enter. Use your provider’s booking confirmation and receipt for travel and proof of payment.</footer>
+</div>
+
+<!-- ============ Receipt ============ -->
+<dialog id="receiptDialog" aria-labelledby="receiptTitle">
+  <div class="receipt" id="receiptBody"></div>
+  <div class="receipt-actions">
+    <button class="btn btn-primary btn-small" type="button" id="downloadReceipt" style="width:auto">Download receipt</button>
+    <button class="btn btn-ghost btn-small" type="button" id="copyCode">Copy confirmation code</button>
+    <button class="btn btn-ghost btn-small" type="button" id="closeReceipt">Close</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var checkoutStatus = document.getElementById("checkoutStatus");
+  var checkoutButtons = document.querySelectorAll("[data-checkout]");
+  var currentUrl = new URL(window.location.href);
+  var checkoutResult = currentUrl.searchParams.get("checkout");
+  var returnMessages = new Map([
+    ["returned", "You returned from Duffel. Check your Duffel confirmation for booking and payment details."],
+    ["failed", "Duffel reported a checkout error. You can start a new search."],
+    ["cancelled", "You left Duffel checkout. You can start a new search."]
+  ]);
+  if (returnMessages.has(checkoutResult)) {
+    checkoutStatus.textContent = returnMessages.get(checkoutResult);
+    history.replaceState(null, "", currentUrl.pathname);
+  }
+
+  checkoutButtons.forEach(function(button) {
+    button.addEventListener("click", async function() {
+      checkoutButtons.forEach(function(item) { item.disabled = true; });
+      checkoutStatus.textContent = "Opening provider checkout…";
+      try {
+        var response = await fetch("/api/duffel/checkout?type=" + button.dataset.checkout, {
+          method: "POST"
+        });
+        var result = await response.json();
+        if (!response.ok) {
+          checkoutStatus.textContent = result.error || "Checkout is unavailable.";
+          return;
+        }
+        window.location.assign(result.url);
+      } catch {
+        checkoutStatus.textContent = "Could not open checkout. Try again shortly.";
+      } finally {
+        checkoutButtons.forEach(function(item) { item.disabled = false; });
+      }
+    });
+  });
+
+  var bookings = [];
+  var nextId = 1;
+  var formType = "flight";
+  var typeFilter = "all";
+  var showPaidOnly = false;
+  var receiptBookingId = null;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $("bookingForm");
+  var cardsEl = $("cards");
+  var toastEl = $("toast");
+  var toastTimer = null;
+
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+
+  function money(n){
+    var v = Number(n) || 0;
+    return "$" + v.toLocaleString("en-US",{minimumFractionDigits:2, maximumFractionDigits:2});
+  }
+  function moneyShort(n){
+    var v = Number(n) || 0;
+    return "$" + v.toLocaleString("en-US",{maximumFractionDigits: v % 1 ? 2 : 0});
+  }
+
+  function fmtDate(iso){
+    if(!iso) return "—";
+    var parts = iso.split("-");
+    if(parts.length !== 3) return iso;
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    return d.toLocaleDateString("en-US",{weekday:"short", month:"short", day:"numeric", year:"numeric"});
+  }
+  function todayISO(){
+    var d = new Date();
+    var m = String(d.getMonth()+1).padStart(2,"0");
+    var day = String(d.getDate()).padStart(2,"0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  function nights(a,b){
+    if(!a || !b) return 0;
+    var ms = (new Date(b+"T12:00:00") - new Date(a+"T12:00:00"));
+    var n = Math.round(ms / 86400000);
+    return n > 0 ? n : 0;
+  }
+  function makeCode(){
+    var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+    var s = "";
+    for(var i=0;i<6;i++){ s += chars.charAt(Math.floor(Math.random()*chars.length)); }
+    return "CAS-" + s;
+  }
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function totalOf(b){ return (Number(b.price)||0) + (b.pet ? (Number(b.pet.fee)||0) : 0); }
+  function findBooking(id){
+    for(var i=0;i<bookings.length;i++){ if(bookings[i].id === id) return bookings[i]; }
+    return null;
+  }
+
+  /* ---------- Form type toggle ---------- */
+  function setFormType(t){
+    formType = t;
+    $("segFlight").setAttribute("aria-pressed", t === "flight" ? "true" : "false");
+    $("segHotel").setAttribute("aria-pressed", t === "hotel" ? "true" : "false");
+    $("flightFields").style.display = t === "flight" ? "flex" : "none";
+    $("hotelFields").style.display = t === "hotel" ? "flex" : "none";
+  }
+  $("segFlight").addEventListener("click", function(){ setFormType("flight"); });
+  $("segHotel").addEventListener("click", function(){ setFormType("hotel"); });
+
+  $("hasPet").addEventListener("change", function(){
+    $("petFields").hidden = !this.checked;
+    if(this.checked) $("petName").focus();
+  });
+
+  /* ---------- Add booking ---------- */
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var err = $("formError");
+    function fail(msg){
+      err.textContent = msg; err.hidden = false;
+      err.scrollIntoView({block:"nearest", behavior:"smooth"});
+    }
+    err.hidden = true;
+
+    var price = parseFloat($("price").value);
+    if(isNaN(price) || price < 0){ fail("Add the booking price so the total and receipt come out right."); $("price").focus(); return; }
+
+    var b = {
+      id: nextId++, type: formType, price: price,
+      notes: $("notes").value.trim(),
+      paid: false, code: null, paidDate: null,
+      pet: null
+    };
+
+    if(formType === "flight"){
+      b.airline = $("fAirline").value.trim();
+      b.from = $("fFrom").value.trim();
+      b.to = $("fTo").value.trim();
+      b.depart = $("fDepart").value;
+      b.ret = $("fReturn").value;
+      b.who = $("fPassenger").value.trim();
+      b.detail = $("fSeat").value.trim();
+      if(!b.from || !b.to){ fail("Add where the flight goes from and to."); return; }
+      if(!b.depart){ fail("Add the departure date."); return; }
+    } else {
+      b.hotel = $("hName").value.trim();
+      b.address = $("hAddress").value.trim();
+      b.checkIn = $("hIn").value;
+      b.checkOut = $("hOut").value;
+      b.room = $("hRoom").value.trim();
+      b.who = $("hGuest").value.trim();
+      b.detail = b.room;
+      if(!b.hotel){ fail("Add the hotel name."); return; }
+      if(!b.checkIn || !b.checkOut){ fail("Add the check-in and check-out dates."); return; }
+      if(b.checkOut <= b.checkIn){ fail("Check-out needs to be after check-in."); return; }
+    }
+
+    if($("hasPet").checked){
+      var fee = parseFloat($("petFee").value);
+      b.pet = {
+        name: $("petName").value.trim(),
+        kind: $("petKind").value,
+        details: $("petDetails").value.trim(),
+        fee: isNaN(fee) ? 0 : fee
+      };
+      if(!b.pet.name){ fail("Add the animal's name, or untick the animals box."); $("petName").focus(); return; }
+    }
+
+    bookings.unshift(b);
+    form.reset();
+    $("petFields").hidden = true;
+    setFormType(b.type);
+    render();
+    toast(b.type === "flight" ? "Flight booking added" : "Hotel booking added");
+  });
+
+  /* ---------- Filters ---------- */
+  var tabBtns = document.querySelectorAll(".tabs button");
+  tabBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      typeFilter = btn.getAttribute("data-filter");
+      tabBtns.forEach(function(x){ x.setAttribute("aria-pressed", x === btn ? "true" : "false"); });
+      render();
+    });
+  });
+  $("showPaid").addEventListener("change", function(){
+    showPaidOnly = this.checked;
+    render();
+  });
+
+  /* ---------- Rendering ---------- */
+  var planeSVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>';
+  var hotelSVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/><path d="M10 10h.01M14 10h.01M10 14h.01M14 14h.01"/></svg>';
+  var pawSVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="10" r="1.9"/><circle cx="9.8" cy="6.2" r="2"/><circle cx="14.2" cy="6.2" r="2"/><circle cx="18.5" cy="10" r="1.9"/><path d="M12 11.5c3 0 5.8 2.6 5.8 5.2 0 1.8-1.3 3-3 3-1 0-1.7-.5-2.8-.5s-1.8.5-2.8.5c-1.7 0-3-1.2-3-3 0-2.6 2.8-5.2 5.8-5.2z"/></svg>';
+
+  function titleOf(b){
+    if(b.type === "flight"){
+      return esc(b.from) + " &rarr; " + esc(b.to);
+    }
+    return esc(b.hotel);
+  }
+  function subOf(b){
+    if(b.type === "flight"){
+      var bits = [];
+      if(b.airline) bits.push(esc(b.airline));
+      bits.push(fmtDate(b.depart));
+      if(b.ret) bits.push("back " + fmtDate(b.ret));
+      return bits.join(" · ");
+    }
+    var bits2 = [];
+    if(b.address) bits2.push(esc(b.address));
+    var n = nights(b.checkIn, b.checkOut);
+    bits2.push(fmtDate(b.checkIn) + " &rarr; " + fmtDate(b.checkOut) + (n ? " · " + n + (n === 1 ? " night" : " nights") : ""));
+    return bits2.join(" · ");
+  }
+
+  function cardHTML(b){
+    var total = totalOf(b);
+    var h = '';
+    h += '<article class="card" data-id="' + b.id + '">';
+    h += '<div class="card-top"><div class="card-title">';
+    h += '<div class="type-ic">' + (b.type === "flight" ? planeSVG : hotelSVG) + '</div>';
+    h += '<div><h3>' + titleOf(b) + '</h3><div class="sub">' + subOf(b) + '</div></div>';
+    h += '</div>';
+    h += b.paid
+      ? '<span class="badge badge-paid">Paid</span>'
+      : '<span class="badge badge-unpaid">Awaiting payment</span>';
+    h += '</div>';
+
+    h += '<dl class="meta-grid">';
+    h += '<div><dt>' + (b.type === "flight" ? "Passenger" : "Guest") + '</dt><dd>' + (b.who ? esc(b.who) : "—") + '</dd></div>';
+    if(b.type === "flight"){
+      if(b.detail) h += '<div><dt>Seat / class</dt><dd>' + esc(b.detail) + '</dd></div>';
+      h += '<div><dt>Departure</dt><dd>' + fmtDate(b.depart) + '</dd></div>';
+      if(b.ret) h += '<div><dt>Return</dt><dd>' + fmtDate(b.ret) + '</dd></div>';
+    } else {
+      if(b.room) h += '<div><dt>Room</dt><dd>' + esc(b.room) + '</dd></div>';
+      h += '<div><dt>Check-in</dt><dd>' + fmtDate(b.checkIn) + '</dd></div>';
+      h += '<div><dt>Check-out</dt><dd>' + fmtDate(b.checkOut) + '</dd></div>';
+    }
+    if(b.notes) h += '<div><dt>Notes</dt><dd>' + esc(b.notes) + '</dd></div>';
+    h += '</dl>';
+
+    if(b.pet){
+      h += '<div class="animal-box"><span class="paw">' + pawSVG + '</span><div>';
+      h += '<strong>' + esc(b.pet.name) + '</strong> · ' + esc(b.pet.kind);
+      if(b.pet.details) h += '<div class="det">' + esc(b.pet.details) + '</div>';
+      h += '</div></div>';
+    }
+
+    h += '<div class="money">';
+    h += '<div class="line"><span>' + (b.type === "flight" ? "Flight price" : "Stay price") + '</span><span>' + money(b.price) + '</span></div>';
+    if(b.pet && Number(b.pet.fee) > 0){
+      h += '<div class="line"><span>Pet fee / deposit — ' + esc(b.pet.name) + '</span><span>' + money(b.pet.fee) + '</span></div>';
+    }
+    h += '<div class="total"><span>Total</span><span>' + money(total) + '</span></div>';
+    h += '</div>';
+
+    if(b.paid){
+      h += '<div class="paid-info"><span class="stamp">PAID</span>';
+      h += '<span>Confirmation <span class="code">' + esc(b.code) + '</span></span>';
+      h += '<span>Paid ' + fmtDate(b.paidDate) + '</span></div>';
+    }
+
+    h += '<div class="card-actions">';
+    if(!b.paid){
+      h += '<button class="btn btn-paid btn-small" type="button" data-action="confirm" data-id="' + b.id + '">Mark paid manually</button>';
+    }
+    h += '<button class="btn btn-ghost btn-small" type="button" data-action="receipt" data-id="' + b.id + '"' + (b.paid ? '' : ' disabled aria-disabled="true" style="opacity:.45"') + '>Receipt</button>';
+    h += '<button class="btn btn-ghost btn-small" type="button" data-action="remove" data-id="' + b.id + '">Remove</button>';
+    h += '</div>';
+
+    h += '</article>';
+    return h;
+  }
+
+  function render(){
+    var paidCount = 0, paidAmt = 0;
+    bookings.forEach(function(b){
+      if(b.paid){ paidCount++; paidAmt += totalOf(b); }
+    });
+    $("statTotal").textContent = bookings.length;
+    $("statPaid").textContent = paidCount;
+    $("statAwaiting").textContent = bookings.length - paidCount;
+    $("statPaidAmt").textContent = moneyShort(paidAmt);
+
+    var visible = bookings.filter(function(b){
+      if(typeFilter !== "all" && b.type !== typeFilter) return false;
+      if(showPaidOnly && !b.paid) return false;
+      return true;
+    });
+
+    $("emptyState").hidden = bookings.length !== 0;
+    $("emptyState").style.display = bookings.length === 0 ? "block" : "none";
+    $("emptyFilter").hidden = !(bookings.length > 0 && visible.length === 0);
+    cardsEl.innerHTML = visible.map(cardHTML).join("");
+  }
+
+  cardsEl.addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-action]");
+    if(!btn || btn.disabled) return;
+    var id = Number(btn.getAttribute("data-id"));
+    var b = findBooking(id);
+    if(!b) return;
+    var action = btn.getAttribute("data-action");
+    if(action === "confirm"){
+      b.paid = true;
+      b.code = makeCode();
+      b.paidDate = todayISO();
+      render();
+      toast("Paid — confirmation " + b.code);
+    } else if(action === "receipt"){
+      openReceipt(b);
+    } else if(action === "remove"){
+      bookings = bookings.filter(function(x){ return x.id !== id; });
+      render();
+      toast("Booking removed");
+    }
+  });
+
+  /* ---------- Receipt ---------- */
+  var dialog = $("receiptDialog");
+  function receiptRows(b){
+    var rows = [];
+    function row(k,v){ rows.push('<div class="r-row"><dt>' + k + '</dt><dd>' + v + '</dd></div>'); }
+    row("Confirmation code", esc(b.code));
+    row("Status", "Paid");
+    row("Paid on", fmtDate(b.paidDate));
+    if(b.type === "flight"){
+      row("Booking", "Flight");
+      if(b.airline) row("Airline", esc(b.airline));
+      row("Route", esc(b.from) + " &rarr; " + esc(b.to));
+      row("Departure", fmtDate(b.depart));
+      if(b.ret) row("Return", fmtDate(b.ret));
+      if(b.who) row("Passenger", esc(b.who));
+      if(b.detail) row("Seat / class", esc(b.detail));
+    } else {
+      row("Booking", "Hotel");
+      row("Hotel", esc(b.hotel));
+      if(b.address) row("Address", esc(b.address));
+      row("Check-in", fmtDate(b.checkIn));
+      row("Check-out", fmtDate(b.checkOut));
+      var n = nights(b.checkIn, b.checkOut);
+      if(n) row("Nights", String(n));
+      if(b.room) row("Room", esc(b.room));
+      if(b.who) row("Guest", esc(b.who));
+    }
+    if(b.pet){
+      row("Animal", esc(b.pet.name) + " (" + esc(b.pet.kind) + ")");
+      if(b.pet.details) row("Animal details", esc(b.pet.details));
+    }
+    if(b.notes) row("Notes", esc(b.notes));
+    row(b.type === "flight" ? "Flight price" : "Stay price", money(b.price));
+    if(b.pet && Number(b.pet.fee) > 0) row("Pet fee / deposit", money(b.pet.fee));
+    return rows.join("");
+  }
+  function openReceipt(b){
+    receiptBookingId = b.id;
+    $("receiptBody").innerHTML =
+      '<span class="stamp">PAID</span>' +
+      '<h2 id="receiptTitle">Cassini receipt</h2>' +
+      '<div class="r-sub">' + (b.type === "flight" ? "Flight booking" : "Hotel booking") + ' &middot; ' + esc(b.code) + '</div>' +
+      '<dl>' + receiptRows(b) + '</dl>' +
+      '<div class="r-total"><span>Total paid</span><span>' + money(totalOf(b)) + '</span></div>';
+    if(typeof dialog.showModal === "function"){ dialog.showModal(); }
+    else { dialog.setAttribute("open",""); }
+  }
+  function closeReceipt(){
+    if(dialog.open) dialog.close();
+    receiptBookingId = null;
+  }
+  $("closeReceipt").addEventListener("click", closeReceipt);
+  dialog.addEventListener("click", function(e){ if(e.target === dialog) closeReceipt(); });
+
+  $("copyCode").addEventListener("click", function(){
+    var b = findBooking(receiptBookingId);
+    if(!b) return;
+    function done(){ toast("Confirmation code copied: " + b.code); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(b.code).then(done, function(){ toast("Confirmation code: " + b.code); });
+    } else { toast("Confirmation code: " + b.code); }
+  });
+
+  $("downloadReceipt").addEventListener("click", function(){
+    var b = findBooking(receiptBookingId);
+    if(!b) return;
+    var lines = [];
+    lines.push("CASSINI — RECEIPT");
+    lines.push("Status: PAID");
+    lines.push("Confirmation code: " + b.code);
+    lines.push("Paid on: " + fmtDate(b.paidDate));
+    lines.push("");
+    if(b.type === "flight"){
+      lines.push("Booking: Flight");
+      if(b.airline) lines.push("Airline: " + b.airline);
+      lines.push("Route: " + b.from + " -> " + b.to);
+      lines.push("Departure: " + fmtDate(b.depart));
+      if(b.ret) lines.push("Return: " + fmtDate(b.ret));
+      if(b.who) lines.push("Passenger: " + b.who);
+      if(b.detail) lines.push("Seat / class: " + b.detail);
+    } else {
+      lines.push("Booking: Hotel");
+      lines.push("Hotel: " + b.hotel);
+      if(b.address) lines.push("Address: " + b.address);
+      lines.push("Check-in: " + fmtDate(b.checkIn));
+      lines.push("Check-out: " + fmtDate(b.checkOut));
+      if(b.room) lines.push("Room: " + b.room);
+      if(b.who) lines.push("Guest: " + b.who);
+    }
+    if(b.pet){
+      lines.push("");
+      lines.push("Animal: " + b.pet.name + " (" + b.pet.kind + ")");
+      if(b.pet.details) lines.push("Animal details: " + b.pet.details);
+    }
+    if(b.notes) lines.push("Notes: " + b.notes);
+    lines.push("");
+    lines.push((b.type === "flight" ? "Flight price: " : "Stay price: ") + money(b.price));
+    if(b.pet && Number(b.pet.fee) > 0) lines.push("Pet fee / deposit: " + money(b.pet.fee));
+    lines.push("TOTAL PAID: " + money(totalOf(b)));
+    var blob = new Blob([lines.join("\n")], {type:"text/plain"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "cassini-receipt-" + b.code + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    toast("Receipt downloaded");
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
