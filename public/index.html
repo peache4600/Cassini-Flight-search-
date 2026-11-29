@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cassini is a travel booking platform in development for flights and hotel stays.">
+  <meta name="theme-color" content="#101b29">
+  <title>Cassini</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: system-ui, sans-serif;
+      background: #101b29;
+      color: #f6f4eb;
+      --muted: #b9c6d4;
+      --accent: #a8e4c6;
+      --border: #415264;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .shell { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+    header { padding-block: 1.75rem; border-bottom: 1px solid var(--border); }
+    .brand { font-weight: 750; font-size: 1.35rem; letter-spacing: .04em; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr minmax(0, .8fr);
+      align-items: center;
+      gap: 2.5rem;
+      padding-block: clamp(3rem, 9vw, 7rem);
+    }
+    h1, h2, p { margin: 0; }
+    h1 {
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      letter-spacing: -.065em;
+      line-height: .94;
+    }
+    .intro { max-width: 30rem; margin-top: 1.5rem; color: var(--muted); font-size: 1.125rem; line-height: 1.6; }
+    .orbit {
+      min-height: 18rem;
+      height: 100%;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse at 64% 66%, #32806f 0%, transparent 60%),
+        linear-gradient(145deg, #1b304d, #152737 65%);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+    }
+    .planet {
+      display: block;
+      width: 47%;
+      max-width: 13rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 25%, #d4f1d6, #76bfa8 22%, #226156 55%, #091b29 84%);
+      box-shadow: 0 0 3rem #a8e4c645;
+    }
+    .orbit::before, .orbit::after {
+      content: "";
+      position: absolute;
+      width: 81%;
+      height: 29%;
+      border: 1px solid #a8e4c6a6;
+      border-radius: 50%;
+      transform: rotate(-27deg);
+    }
+    .orbit::before { z-index: -1; }
+    .orbit::after { border-color: transparent transparent #a8e4c6e6 #a8e4c6e6; }
+    .services { border-top: 1px solid var(--border); padding-block: 1.75rem 3rem; }
+    .services h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+    .services ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .services li { border: 1px solid var(--border); border-radius: .75rem; padding: 1rem; }
+    .services span { color: var(--accent); display: block; margin-top: .35rem; }
+    @media (max-width: 44rem) {
+      .hero { grid-template-columns: 1fr; }
+      .orbit { min-height: 13rem; }
+    }
+    @media (max-width: 26rem) {
+      .services ul { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="shell brand">Cassini</div></header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Plan your next trip</h1>
+        <p class="intro">Cassini is building one place to search for flights and find a hotel for your trip.</p>
+      </div>
+      <div class="orbit" aria-hidden="true"><span class="planet"></span></div>
+    </section>
+    <section class="services" aria-labelledby="services-title">
+      <h2 id="services-title">Booking availability</h2>
+      <ul>
+        <li><strong>Flight search</strong><span>In development</span></li>
+        <li><strong>Hotel stays</strong><span>In development</span></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
