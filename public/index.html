@@ -76,6 +76,19 @@
     .services ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
     .services li { border: 1px solid var(--border); border-radius: .75rem; padding: 1rem; }
     .services span { color: var(--accent); display: block; margin-top: .35rem; }
+    .support { border-top: 1px solid var(--border); padding-block: 1.5rem 3rem; }
+    .support summary { cursor: pointer; font-size: 1.15rem; font-weight: 700; color: var(--accent); }
+    .chat { max-width: 38rem; padding: 1rem; margin-top: 1rem; border: 1px solid var(--border); border-radius: .75rem; }
+    .messages { display: grid; gap: .75rem; max-height: 17rem; overflow: auto; }
+    .messages p { padding: .65rem .8rem; border-radius: .65rem; background: #1b3042; overflow-wrap: anywhere; }
+    .messages .customer { justify-self: end; background: #284a46; }
+    .topics, .chat form { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+    .chat button, .chat input { font: inherit; border: 1px solid var(--border); border-radius: .4rem; padding: .55rem .75rem; }
+    .chat button { background: #203649; color: inherit; cursor: pointer; }
+    .chat button:hover { border-color: var(--accent); }
+    .chat form label { flex-basis: 100%; }
+    .chat input { flex: 1 1 12rem; min-width: 0; background: #101b29; color: inherit; }
+    .chat button[type="submit"] { background: var(--accent); color: #101b29; }
     @media (max-width: 44rem) {
       .hero { grid-template-columns: 1fr; }
       .orbit { min-height: 13rem; }
@@ -102,6 +115,67 @@
         <li><strong>Hotel stays</strong><span>In development</span></li>
       </ul>
     </section>
+    <details class="support">
+      <summary>Cassini Travel Support</summary>
+      <div class="chat">
+        <div class="messages" role="log" aria-label="Support conversation">
+          <p>Hi, I’m Cassini’s travel helper. How can I help?</p>
+        </div>
+        <div class="topics" aria-label="Common questions">
+          <button type="button">Find flights</button>
+          <button type="button">Find hotels</button>
+          <button type="button">Baggage</button>
+          <button type="button">Cancellation</button>
+          <button type="button">Payment status</button>
+        </div>
+        <form>
+          <label for="support-question">Ask a travel question</label>
+          <input id="support-question" name="question" maxlength="300" autocomplete="off" required>
+          <button type="submit">Send</button>
+        </form>
+        <noscript>Turn on JavaScript to use travel support.</noscript>
+      </div>
+    </details>
   </main>
+  <script>
+    const support = document.querySelector('.support');
+    const messages = support.querySelector('.messages');
+    const form = support.querySelector('form');
+    const question = form.elements.question;
+
+    const topics = [
+      [/\b(cancel\w*|refund\w*|reschedul\w*)\b/i, 'Check the fare or room rules on your booking confirmation for cancellation deadlines, fees, and refund terms. Booking changes are unavailable through this chat.'],
+      [/\b(pay\w*|unpaid|charged|receipt)\b/i, 'Payment lookup is unavailable in Cassini. Check your booking confirmation or payment receipt, or contact the provider that handled your booking.'],
+      [/\b(bag\w*|luggage|carry[- ]on)\b/i, 'Baggage depends on the airline and fare. Check the allowance on your ticket for personal items, carry-ons, and checked bags, including size and weight limits.'],
+      [/\b(hotel\w*|room\w*|stay\w*|lodging)\b/i, 'Live hotel search is in development. Once available, you’ll be able to search by destination and check-in and check-out dates.'],
+      [/\b(flight\w*|airfare|fly)\b/i, 'Live flight search is in development. Once available, you’ll be able to search by departure city, destination, and travel dates.']
+    ];
+
+    function addMessage(message, fromCustomer = false) {
+      const item = document.createElement('p');
+      item.textContent = message;
+      if (fromCustomer) item.className = 'customer';
+      messages.append(item);
+    }
+
+    function respond(value) {
+      const text = value.trim();
+      if (!text) return;
+      const topic = topics.find(([pattern]) => pattern.test(text));
+      addMessage(text, true);
+      addMessage(topic ? topic[1] : 'Try asking about flights, hotels, baggage, cancellations, or payment status.');
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    support.querySelectorAll('.topics button').forEach((button) => {
+      button.addEventListener('click', () => respond(button.textContent));
+    });
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      respond(question.value);
+      form.reset();
+      question.focus();
+    });
+  </script>
 </body>
 </html>
